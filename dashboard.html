@@ -2331,7 +2331,13 @@ body.dark-mode .profile-select-btn {
             <form id="addSaleForm" class="form-single-column">
                 <!-- Product Selection -->
                 <div class="form-group">
-                    <label>📦 Select Product</label>
+                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>📦 Select Product</span>
+                        <button type="button" onclick="updateProductDropdown(); showToast('🔄 Product list refreshed', 'success');" 
+                                style="padding: 5px 12px; background: var(--gradient-cyan); color: white; border: none; border-radius: 12px; font-size: 0.8em; font-weight: 600; cursor: pointer;">
+                            🔄 Refresh
+                        </button>
+                    </label>
                     <select id="productSelect" required>
                         <option value="">-- Select Product --</option>
                     </select>
@@ -4692,7 +4698,14 @@ sharedPrice: sharedPrice,
 // Update Product Dropdown
 function updateProductDropdown() {
     const select = document.getElementById('productSelect');
+    if (!select) {
+        console.warn('⚠️ Product select element not found');
+        return;
+    }
+    
     select.innerHTML = '<option value="">-- Select Product --</option>';
+    
+    console.log('🔄 Updating product dropdown with', products.length, 'products');
     
     // Group products by category
     const categories = {};
@@ -4712,7 +4725,9 @@ function updateProductDropdown() {
         categories[category].forEach(product => {
             const option = document.createElement('option');
             option.value = product.id;
-            option.textContent = `${product.name} - ₱${product.sellPrice.toFixed(2)}`;
+            // Ensure prices are numbers and formatted correctly
+            const sellPrice = Number(product.sellPrice) || 0;
+            option.textContent = `${product.name} - ₱${sellPrice.toFixed(2)}`;
             optgroup.appendChild(option);
         });
         
@@ -4733,6 +4748,8 @@ function updateProductDropdown() {
         
         select.appendChild(subOptgroup);
     }
+    
+    console.log('✅ Product dropdown updated successfully');
 }
 
         // Render Product List
@@ -5205,6 +5222,8 @@ function deleteProduct(productId) {
             showSyncingIndicator();
             getRef('products/' + productId).update(updatedProduct)
                 .then(() => {
+                    console.log('✅ Product updated in Firebase:', productId);
+                    
                     // Keep local state in sync so price changes appear immediately
                     products = products.map(p => {
                         if (String(p.id) === String(productId)) {
@@ -5212,13 +5231,22 @@ function deleteProduct(productId) {
                         }
                         return p;
                     });
+                    
+                    console.log('🔄 Refreshing product list and dropdown...');
                     renderProductList();
                     updateProductDropdown();
 
                     closeEditProductModal();
                     showToast('✅ Product updated successfully!', 'success');
+                    
+                    // Force refresh the dropdown after a short delay to ensure Firebase sync
+                    setTimeout(() => {
+                        console.log('🔄 Force refreshing dropdown after Firebase sync');
+                        updateProductDropdown();
+                    }, 500);
                 })
                 .catch((error) => {
+                    console.error('❌ Error updating product:', error);
                     showToast('❌ Error: ' + error.message, 'error');
                 });
         }
