@@ -1853,6 +1853,263 @@ body.dark-mode .profile-select-btn {
         .sync-status-text {
             color: var(--text-color);
         }
+
+        /* =================== DASHBOARD CUSTOMIZATION =================== */
+        .dashboard-controls {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--border-color);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .date-range-picker {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .date-range-picker input[type="date"] {
+            padding: 12px 16px;
+            border: 3px solid var(--border-color);
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            background: var(--light);
+            color: var(--text-color);
+        }
+
+        .comparison-toggle {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--border-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-switch.active {
+            background: var(--gradient-pink);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch.active::after {
+            left: 33px;
+        }
+
+        .widget-customizer {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            border: 3px solid var(--border-color);
+        }
+
+        .widget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .widget-card {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: move;
+            border: 3px solid var(--border-color);
+            position: relative;
+        }
+
+        .widget-card.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .widget-card.drag-over {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .widget-toggle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+        }
+
+        .widget-toggle.active {
+            background: var(--gradient-pink);
+            color: white;
+        }
+
+        .comparison-view {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--border-color);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .comparison-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+        }
+
+        .comparison-period {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comparison-stats {
+            display: grid;
+            gap: 12px;
+        }
+
+        .comparison-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-stat:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            font-weight: 600;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .comparison-value {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1em;
+        }
+
+        .comparison-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        .comparison-change.positive {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            color: var(--success);
+        }
+
+        .comparison-change.negative {
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFC1CC 100%);
+            color: var(--danger);
+        }
+
+        .comparison-change.neutral {
+            background: var(--light);
+            color: var(--text-color);
+        }
+
+        .chart-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .chart-type-btn {
+            padding: 8px 16px;
+            background: var(--light);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85em;
+            transition: var(--transition);
+            color: var(--text-color);
+        }
+
+        .chart-type-btn.active {
+            background: var(--gradient-pink);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .chart-type-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        body.dark-mode .widget-card,
+        body.dark-mode .comparison-card {
+            background: var(--card-bg);
+        }
+
+        body.dark-mode .comparison-card {
+            background: #1e293b;
+        }
     </style>
 </head>
 <body class="theme-purple">
@@ -1879,6 +2136,7 @@ body.dark-mode .profile-select-btn {
                 <button class="btn-small btn-calculator" id="btnCalculator">🧮 Calculator</button>
                 <button class="btn-small btn-theme" id="btnTheme">🎨 Theme</button>
                 <button class="btn-small btn-settings" id="btnSettings">⚙️ Settings</button>
+                <button class="btn-small btn-theme" onclick="showWidgetCustomizer()">🎯 Customize</button>
                 <button class="btn-small btn-dark" id="btnDark">🌙 Dark</button>
                 <button class="btn-small btn-logout" id="btnLogout">🚪 Logout</button>
             </div>
@@ -1903,8 +2161,50 @@ body.dark-mode .profile-select-btn {
             <div class="period-tab" data-period="month">🗓️ This Month</div>
         </div>
 
+        <!-- Dashboard Controls (Date Range & Comparison) -->
+        <div class="dashboard-controls">
+            <div class="date-range-picker">
+                <span style="font-weight: 700; color: var(--primary);">📅 Custom Range:</span>
+                <input type="date" id="startDate" />
+                <span style="font-weight: 600;">to</span>
+                <input type="date" id="endDate" />
+                <button class="btn-small btn-theme" onclick="applyCustomDateRange()">Apply</button>
+                <button class="btn-small btn-settings" onclick="clearCustomDateRange()">Clear</button>
+            </div>
+            <div class="comparison-toggle">
+                <span style="font-weight: 700; color: var(--primary);">📊 Compare Periods:</span>
+                <div class="toggle-switch" id="comparisonToggle" onclick="toggleComparison()"></div>
+            </div>
+        </div>
+
+        <!-- Widget Customizer -->
+        <div class="widget-customizer" id="widgetCustomizer" style="display: none;">
+            <h3 style="font-size: 1.3em; font-weight: 700; color: var(--primary); margin-bottom: 15px;">
+                🎨 Customize Dashboard Widgets
+            </h3>
+            <p style="color: var(--text-color); opacity: 0.8; margin-bottom: 15px;">
+                Drag widgets to reorder • Click eye icon to show/hide
+            </p>
+            <div id="widgetList"></div>
+        </div>
+
+        <!-- Comparison View -->
+        <div class="comparison-view" id="comparisonView" style="display: none;">
+            <h2 class="section-title">📊 Period Comparison</h2>
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <div class="comparison-period">📅 Current Period</div>
+                    <div class="comparison-stats" id="currentPeriodStats"></div>
+                </div>
+                <div class="comparison-card">
+                    <div class="comparison-period">📆 Previous Period</div>
+                    <div class="comparison-stats" id="previousPeriodStats"></div>
+                </div>
+            </div>
+        </div>
+
         <!-- Dashboard Stats -->
-        <div class="dashboard">
+        <div class="dashboard" id="dashboardWidgets">
             <div class="stat-card">
                 <div class="stat-icon">💰</div>
                 <div class="stat-label">Total Sales</div>
@@ -1951,11 +2251,65 @@ body.dark-mode .profile-select-btn {
         <div class="charts-section">
             <div class="chart-card">
                 <div class="chart-title">📊 Sales Overview</div>
+                <div class="chart-type-selector">
+                    <button class="chart-type-btn active" data-chart="sales" data-type="line" onclick="changeChartType('sales', 'line')">📈 Line</button>
+                    <button class="chart-type-btn" data-chart="sales" data-type="bar" onclick="changeChartType('sales', 'bar')">📊 Bar</button>
+                    <button class="chart-type-btn" data-chart="sales" data-type="area" onclick="changeChartType('sales', 'area')">📉 Area</button>
+                </div>
                 <canvas id="salesChart"></canvas>
             </div>
             <div class="chart-card">
                 <div class="chart-title">💰 Revenue Breakdown</div>
+                <div class="chart-type-selector">
+                    <button class="chart-type-btn active" data-chart="revenue" data-type="doughnut" onclick="changeChartType('revenue', 'doughnut')">🍩 Doughnut</button>
+                    <button class="chart-type-btn" data-chart="revenue" data-type="pie" onclick="changeChartType('revenue', 'pie')">🥧 Pie</button>
+                    <button class="chart-type-btn" data-chart="revenue" data-type="bar" onclick="changeChartType('revenue', 'bar')">📊 Bar</button>
+                </div>
                 <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Advanced Analytics Charts -->
+        <div class="charts-section">
+            <div class="chart-card">
+                <div class="chart-title">📈 Profit Trends</div>
+                <div class="chart-type-selector">
+                    <button class="chart-type-btn active" data-chart="profit" data-type="line" onclick="changeChartType('profit', 'line')">📈 Line</button>
+                    <button class="chart-type-btn" data-chart="profit" data-type="bar" onclick="changeChartType('profit', 'bar')">📊 Bar</button>
+                    <button class="chart-type-btn" data-chart="profit" data-type="area" onclick="changeChartType('profit', 'area')">📉 Area</button>
+                </div>
+                <canvas id="profitChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">🏆 Top Products</div>
+                <div class="chart-type-selector">
+                    <button class="chart-type-btn active" data-chart="products" data-type="bar" onclick="changeChartType('products', 'bar')">📊 Bar</button>
+                    <button class="chart-type-btn" data-chart="products" data-type="pie" onclick="changeChartType('products', 'pie')">🥧 Pie</button>
+                    <button class="chart-type-btn" data-chart="products" data-type="doughnut" onclick="changeChartType('products', 'doughnut')">🍩 Doughnut</button>
+                </div>
+                <canvas id="productsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- More Advanced Charts -->
+        <div class="charts-section">
+            <div class="chart-card">
+                <div class="chart-title">👥 Admin Performance Comparison</div>
+                <div class="chart-type-selector">
+                    <button class="chart-type-btn active" data-chart="adminPerf" data-type="bar" onclick="changeChartType('adminPerf', 'bar')">📊 Bar</button>
+                    <button class="chart-type-btn" data-chart="adminPerf" data-type="radar" onclick="changeChartType('adminPerf', 'radar')">🎯 Radar</button>
+                    <button class="chart-type-btn" data-chart="adminPerf" data-type="polarArea" onclick="changeChartType('adminPerf', 'polarArea')">⭕ Polar</button>
+                </div>
+                <canvas id="adminPerfChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-title">📦 Product Categories</div>
+                <div class="chart-type-selector">
+                    <button class="chart-type-btn active" data-chart="categories" data-type="doughnut" onclick="changeChartType('categories', 'doughnut')">🍩 Doughnut</button>
+                    <button class="chart-type-btn" data-chart="categories" data-type="pie" onclick="changeChartType('categories', 'pie')">🥧 Pie</button>
+                    <button class="chart-type-btn" data-chart="categories" data-type="bar" onclick="changeChartType('categories', 'bar')">📊 Bar</button>
+                </div>
+                <canvas id="categoriesChart"></canvas>
             </div>
         </div>
 
@@ -3255,6 +3609,42 @@ let selectedProfile = null;
 let realAdmins = []; // Store real admins from Firebase
 let editingSale = null; // Track sale being edited
 let commissionBrackets = []; // Store commission bracket configuration
+
+// =================== DASHBOARD CUSTOMIZATION ===================
+let dashboardWidgets = [
+    { id: 'totalSales', icon: '💰', label: 'Total Sales', visible: true, order: 0 },
+    { id: 'totalCapital', icon: '💵', label: 'Total Capital', visible: true, order: 1 },
+    { id: 'totalProfit', icon: '🎯', label: 'Total Profit', visible: true, order: 2 },
+    { id: 'totalSalary', icon: '💰', label: 'Total Salary', visible: true, order: 3 },
+    { id: 'totalProducts', icon: '📦', label: 'Total Products', visible: true, order: 4 },
+    { id: 'soldCount', icon: '✅', label: 'Items Sold', visible: true, order: 5 },
+    { id: 'avgSaleValue', icon: '📈', label: 'Avg Sale Value', visible: true, order: 6 },
+    { id: 'adminCount', icon: '👥', label: 'Admins', visible: true, order: 7 }
+];
+
+let customDateRange = { start: null, end: null };
+let comparisonEnabled = false;
+let currentChartTypes = { 
+    sales: 'line', 
+    revenue: 'doughnut',
+    profit: 'line',
+    products: 'bar',
+    adminPerf: 'bar',
+    categories: 'doughnut'
+};
+
+// Load saved widget preferences
+function loadWidgetPreferences() {
+    const saved = localStorage.getItem('dashboardWidgets_' + APP_NAME);
+    if (saved) {
+        dashboardWidgets = JSON.parse(saved);
+    }
+}
+
+// Save widget preferences
+function saveWidgetPreferences() {
+    localStorage.setItem('dashboardWidgets_' + APP_NAME, JSON.stringify(dashboardWidgets));
+}
     const OWNER_SETTINGS_KEY = 'owner';
         let settings = {
             theme: 'theme-purple',
@@ -3266,7 +3656,30 @@ let commissionBrackets = []; // Store commission bracket configuration
         let calcValue = '0';
         
         // Streaming service categories for profile tracking
-        const STREAMING_CATEGORIES = ['Netflix', 'Disney', 'HBO', 'YouTube', 'Prime Video', 'Apple TV+', 'Paramount+', 'Discovery+', 'Crunchyroll', 'VIU', 'WeTV', 'Vimeo', 'iQIYI', 'Loklok', 'iWant', 'Vivaone', 'Vivamax', 'Vivabundle'];
+        // 📝 TO ADD MORE SERVICES: Just add the name to this array
+        // Example: 'Netflix', 'Disney+', 'HBO', etc.
+        const STREAMING_CATEGORIES = [
+            'Netflix',
+            'Disney',
+            'HBO',
+            'YouTube Premium',  // Changed from 'YouTube' to 'YouTube Premium'
+            'Prime Video',
+            'Apple TV+',
+            'Paramount+',
+            'Discovery+',
+            'Crunchyroll',
+            'VIU',
+            'WeTV',
+            'Vimeo',
+            'iQIYI',
+            'Loklok',
+            'iWant',
+            'Vivaone',
+            'Vivamax',
+            'Vivabundle',
+            // 👇 ADD YOUR NEW SERVICES HERE:
+            // 'Service Name',
+        ];
 
 // =================== DEFAULT PRODUCTS CATALOG ===================
 const DEFAULT_PRODUCTS = [
@@ -3699,9 +4112,11 @@ function selectProfile(number) {
         function init() {
             console.log('🚀 Initializing...');
             checkAuth();
+            loadWidgetPreferences(); // Load saved widget preferences
             seedDefaultProducts(); // Seed default products if needed
             loadAllData();
             applySettings();
+            renderDashboardWidgets(); // Render customizable widgets
             // ✅ FIXED: Setup event listeners AFTER DOM is ready
             setupEventListeners();
             setupTapOptimizationObserver();
@@ -5551,6 +5966,9 @@ function editSale(id) {
             updateStats();
             renderSalesTable();
             updateCharts();
+            if (comparisonEnabled) {
+                updateComparisonView();
+            }
         }
 
         function updateStats() {
@@ -5559,8 +5977,13 @@ function editSale(id) {
             refreshPayoutViews();
         }
 
+        // Alias for compatibility
+        function updateDashboard() {
+            updateUI();
+        }
+
 function getFilteredSales(ignoreUserFilter = false) {
-    const activePeriod = document.querySelector('.period-tab.active').dataset.period;
+    const activePeriod = document.querySelector('.period-tab.active')?.dataset.period || 'all';
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     
@@ -5571,18 +5994,33 @@ function getFilteredSales(ignoreUserFilter = false) {
     // User filtering
     if (isOwner()) {
         if (!ignoreUserFilter) {
-            const selectedUserId = document.getElementById('userFilter').value;
-            if (selectedUserId !== 'all') {
-                filtered = filtered.filter(s => s.userId == selectedUserId); // Use loose equality
-                console.log(`👤 Filtered by user ${selectedUserId}:`, filtered.length);
+            const userFilterEl = document.getElementById('userFilter');
+            if (userFilterEl) {
+                const selectedUserId = userFilterEl.value;
+                if (selectedUserId !== 'all') {
+                    filtered = filtered.filter(s => s.userId == selectedUserId); // Use loose equality
+                    console.log(`👤 Filtered by user ${selectedUserId}:`, filtered.length);
+                }
             }
         }
     } else {
         filtered = filtered.filter(s => String(s.userId) == String(currentSession.id));
     }
     
-    // Period filtering
-    if (activePeriod === 'today') {
+    // Custom date range filtering (takes priority)
+    if (customDateRange.start && customDateRange.end) {
+        const startDate = new Date(customDateRange.start);
+        const endDate = new Date(customDateRange.end);
+        endDate.setHours(23, 59, 59, 999); // Include the entire end date
+        
+        filtered = filtered.filter(s => {
+            const saleDate = new Date(s.date);
+            return saleDate >= startDate && saleDate <= endDate;
+        });
+        console.log('📅 Custom date range applied:', filtered.length);
+    }
+    // Period filtering (only if no custom range)
+    else if (activePeriod === 'today') {
         filtered = filtered.filter(s => {
             const saleDate = new Date(s.date);
             saleDate.setHours(0, 0, 0, 0);
@@ -5821,56 +6259,670 @@ return `
         }
 
         // =================== CHARTS ===================
-        let salesChart, revenueChart;
+        let salesChart, revenueChart, profitChart, productsChart, adminPerfChart, categoriesChart;
 
         function updateCharts() {
             const filtered = getFilteredSales();
+            
+            // Prepare data for charts
+            const salesByDate = {};
+            const revenueData = {
+                sold: 0,
+                pending: 0,
+                totalRevenue: 0,
+                totalProfit: 0
+            };
+
+            filtered.forEach(sale => {
+                const date = sale.date;
+                if (!salesByDate[date]) {
+                    salesByDate[date] = 0;
+                }
+                salesByDate[date] += sale.totalPrice;
+
+                if (sale.sold) {
+                    revenueData.sold++;
+                    revenueData.totalRevenue += sale.totalPrice;
+                    revenueData.totalProfit += (sale.price - sale.buyPrice) * sale.quantity;
+                } else {
+                    revenueData.pending++;
+                }
+            });
+
+            const sortedDates = Object.keys(salesByDate).sort();
+            const labels = sortedDates.length > 0 ? sortedDates : ['No Data'];
+            const data = sortedDates.length > 0 ? sortedDates.map(d => salesByDate[d]) : [0];
             
             // Sales Chart
             const salesCtx = document.getElementById('salesChart').getContext('2d');
             if (salesChart) salesChart.destroy();
             
-            salesChart = new Chart(salesCtx, {
-                type: 'line',
+            const salesType = currentChartTypes.sales;
+            const salesConfig = {
+                type: salesType === 'area' ? 'line' : salesType,
                 data: {
-                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    labels: labels,
                     datasets: [{
-                        label: 'Sales',
-                        data: [12, 19, 15, 25],
+                        label: 'Sales (₱)',
+                        data: data,
                         borderColor: '#8B5CF6',
-                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
-                        tension: 0.4
+                        backgroundColor: salesType === 'area' ? 'rgba(139, 92, 246, 0.3)' : 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4,
+                        fill: salesType === 'area'
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: true,
                     plugins: {
-                        legend: { display: false }
+                        legend: { display: true },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return '₱' + context.parsed.y.toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₱' + value;
+                                }
+                            }
+                        }
                     }
                 }
-            });
+            };
+            
+            salesChart = new Chart(salesCtx, salesConfig);
             
             // Revenue Chart
             const revenueCtx = document.getElementById('revenueChart').getContext('2d');
             if (revenueChart) revenueChart.destroy();
             
-            revenueChart = new Chart(revenueCtx, {
-                type: 'doughnut',
+            const revenueType = currentChartTypes.revenue;
+            const revenueConfig = {
+                type: revenueType,
                 data: {
-                    labels: ['Sold'],
+                    labels: ['Sold Items', 'Pending Items', 'Total Revenue', 'Total Profit'],
                     datasets: [{
                         data: [
-                            filtered.filter(s => s.sold).length,
+                            revenueData.sold,
+                            revenueData.pending,
+                            revenueData.totalRevenue,
+                            revenueData.totalProfit
                         ],
-                        backgroundColor: ['#10B981']
+                        backgroundColor: [
+                            '#10B981',
+                            '#F59E0B',
+                            '#8B5CF6',
+                            '#EC4899'
+                        ]
                     }]
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: true
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: true, position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || context.parsed.y || 0;
+                                    if (label.includes('Revenue') || label.includes('Profit')) {
+                                        return label + ': ₱' + value.toFixed(2);
+                                    }
+                                    return label + ': ' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            revenueChart = new Chart(revenueCtx, revenueConfig);
+
+            // =================== PROFIT TRENDS CHART ===================
+            const profitByDate = {};
+            filtered.forEach(sale => {
+                const date = sale.date;
+                const profit = (sale.price - sale.buyPrice) * sale.quantity;
+                if (!profitByDate[date]) {
+                    profitByDate[date] = 0;
+                }
+                profitByDate[date] += profit;
+            });
+
+            const profitDates = Object.keys(profitByDate).sort();
+            const profitLabels = profitDates.length > 0 ? profitDates : ['No Data'];
+            const profitData = profitDates.length > 0 ? profitDates.map(d => profitByDate[d]) : [0];
+
+            const profitCtx = document.getElementById('profitChart').getContext('2d');
+            if (profitChart) profitChart.destroy();
+
+            const profitType = currentChartTypes.profit;
+            profitChart = new Chart(profitCtx, {
+                type: profitType === 'area' ? 'line' : profitType,
+                data: {
+                    labels: profitLabels,
+                    datasets: [{
+                        label: 'Profit (₱)',
+                        data: profitData,
+                        borderColor: '#10B981',
+                        backgroundColor: profitType === 'area' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: profitType === 'area'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: true },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return '₱' + context.parsed.y.toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₱' + value;
+                                }
+                            }
+                        }
+                    }
                 }
             });
+
+            // =================== TOP PRODUCTS CHART ===================
+            const productSales = {};
+            filtered.forEach(sale => {
+                if (!productSales[sale.productName]) {
+                    productSales[sale.productName] = 0;
+                }
+                productSales[sale.productName] += sale.totalPrice;
+            });
+
+            const sortedProducts = Object.entries(productSales)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+
+            const productLabels = sortedProducts.map(p => p[0]);
+            const productData = sortedProducts.map(p => p[1]);
+            const productColors = [
+                '#8B5CF6', '#EC4899', '#10B981', '#F59E0B', '#3B82F6',
+                '#EF4444', '#06B6D4', '#8B5CF6', '#F97316', '#84CC16'
+            ];
+
+            const productsCtx = document.getElementById('productsChart').getContext('2d');
+            if (productsChart) productsChart.destroy();
+
+            const productsType = currentChartTypes.products;
+            productsChart = new Chart(productsCtx, {
+                type: productsType,
+                data: {
+                    labels: productLabels.length > 0 ? productLabels : ['No Data'],
+                    datasets: [{
+                        label: 'Sales (₱)',
+                        data: productData.length > 0 ? productData : [0],
+                        backgroundColor: productColors,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: productsType !== 'bar', position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = typeof context.parsed === 'object' ? context.parsed.y : context.parsed;
+                                    return context.label + ': ₱' + value.toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                    scales: productsType === 'bar' ? {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₱' + value;
+                                }
+                            }
+                        }
+                    } : {}
+                }
+            });
+
+            // =================== ADMIN PERFORMANCE CHART ===================
+            const adminStats = {};
+            realAdmins.forEach(admin => {
+                const adminSales = filtered.filter(s => String(s.userId) === String(admin.id));
+                const totalSales = adminSales.reduce((sum, s) => sum + s.totalPrice, 0);
+                const totalProfit = adminSales.reduce((sum, s) => sum + ((s.price - s.buyPrice) * s.quantity), 0);
+                const totalCommission = adminSales.reduce((sum, s) => sum + ((s.commission || 0) * s.quantity), 0);
+                
+                adminStats[admin.customName] = {
+                    sales: totalSales,
+                    profit: totalProfit,
+                    commission: totalCommission
+                };
+            });
+
+            const adminNames = Object.keys(adminStats);
+            const adminSalesData = adminNames.map(name => adminStats[name].sales);
+            const adminProfitData = adminNames.map(name => adminStats[name].profit);
+            const adminCommissionData = adminNames.map(name => adminStats[name].commission);
+
+            const adminPerfCtx = document.getElementById('adminPerfChart').getContext('2d');
+            if (adminPerfChart) adminPerfChart.destroy();
+
+            const adminPerfType = currentChartTypes.adminPerf;
+            const adminPerfConfig = {
+                type: adminPerfType,
+                data: {
+                    labels: adminNames.length > 0 ? adminNames : ['No Data'],
+                    datasets: adminPerfType === 'radar' || adminPerfType === 'polarArea' ? [{
+                        label: 'Sales',
+                        data: adminSalesData.length > 0 ? adminSalesData : [0],
+                        backgroundColor: 'rgba(139, 92, 246, 0.3)',
+                        borderColor: '#8B5CF6',
+                        borderWidth: 2
+                    }] : [
+                        {
+                            label: 'Sales (₱)',
+                            data: adminSalesData.length > 0 ? adminSalesData : [0],
+                            backgroundColor: '#8B5CF6'
+                        },
+                        {
+                            label: 'Profit (₱)',
+                            data: adminProfitData.length > 0 ? adminProfitData : [0],
+                            backgroundColor: '#10B981'
+                        },
+                        {
+                            label: 'Commission (₱)',
+                            data: adminCommissionData.length > 0 ? adminCommissionData : [0],
+                            backgroundColor: '#EC4899'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: true, position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = typeof context.parsed === 'object' ? context.parsed.y : context.parsed;
+                                    return context.dataset.label + ': ₱' + (value || 0).toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                    scales: adminPerfType === 'bar' ? {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₱' + value;
+                                }
+                            }
+                        }
+                    } : {}
+                }
+            };
+
+            adminPerfChart = new Chart(adminPerfCtx, adminPerfConfig);
+
+            // =================== PRODUCT CATEGORIES CHART ===================
+            const categorySales = {};
+            filtered.forEach(sale => {
+                const product = products.find(p => p.name === sale.productName);
+                const category = product ? product.category : 'Other';
+                if (!categorySales[category]) {
+                    categorySales[category] = 0;
+                }
+                categorySales[category] += sale.totalPrice;
+            });
+
+            const categoryLabels = Object.keys(categorySales);
+            const categoryData = Object.values(categorySales);
+            const categoryColors = [
+                '#8B5CF6', '#EC4899', '#10B981', '#F59E0B', '#3B82F6',
+                '#EF4444', '#06B6D4', '#F97316', '#84CC16', '#A855F7'
+            ];
+
+            const categoriesCtx = document.getElementById('categoriesChart').getContext('2d');
+            if (categoriesChart) categoriesChart.destroy();
+
+            const categoriesType = currentChartTypes.categories;
+            categoriesChart = new Chart(categoriesCtx, {
+                type: categoriesType,
+                data: {
+                    labels: categoryLabels.length > 0 ? categoryLabels : ['No Data'],
+                    datasets: [{
+                        label: 'Sales by Category (₱)',
+                        data: categoryData.length > 0 ? categoryData : [0],
+                        backgroundColor: categoryColors,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: true, position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = typeof context.parsed === 'object' ? context.parsed.y : context.parsed;
+                                    return context.label + ': ₱' + value.toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                    scales: categoriesType === 'bar' ? {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₱' + value;
+                                }
+                            }
+                        }
+                    } : {}
+                }
+            });
+        }
+
+        // Change chart type
+        function changeChartType(chartName, type) {
+            currentChartTypes[chartName] = type;
+            
+            // Update button states
+            document.querySelectorAll(`[data-chart="${chartName}"]`).forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-chart="${chartName}"][data-type="${type}"]`).classList.add('active');
+            
+            updateCharts();
+        }
+
+        // =================== DASHBOARD CUSTOMIZATION ===================
+        
+        // Render dashboard widgets
+        function renderDashboardWidgets() {
+            const container = document.getElementById('dashboardWidgets');
+            if (!container) return;
+
+            // Sort widgets by order
+            const sortedWidgets = [...dashboardWidgets].sort((a, b) => a.order - b.order);
+            
+            container.innerHTML = sortedWidgets.map(widget => {
+                if (!widget.visible) return '';
+                
+                return `
+                    <div class="stat-card widget-card" draggable="true" data-widget-id="${widget.id}" 
+                         ondragstart="handleDragStart(event)" 
+                         ondragover="handleDragOver(event)" 
+                         ondrop="handleDrop(event)" 
+                         ondragend="handleDragEnd(event)">
+                        <div class="stat-icon">${widget.icon}</div>
+                        <div class="stat-label">${widget.label}</div>
+                        <div class="stat-value" id="${widget.id}">₱0</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Drag and drop handlers
+        let draggedWidget = null;
+
+        function handleDragStart(e) {
+            draggedWidget = e.target.dataset.widgetId;
+            e.target.classList.add('dragging');
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            const target = e.target.closest('.widget-card');
+            if (target && target.dataset.widgetId !== draggedWidget) {
+                target.classList.add('drag-over');
+            }
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const target = e.target.closest('.widget-card');
+            if (!target || !draggedWidget) return;
+
+            const targetId = target.dataset.widgetId;
+            if (targetId === draggedWidget) return;
+
+            // Swap widget orders
+            const draggedIndex = dashboardWidgets.findIndex(w => w.id === draggedWidget);
+            const targetIndex = dashboardWidgets.findIndex(w => w.id === targetId);
+
+            const temp = dashboardWidgets[draggedIndex].order;
+            dashboardWidgets[draggedIndex].order = dashboardWidgets[targetIndex].order;
+            dashboardWidgets[targetIndex].order = temp;
+
+            saveWidgetPreferences();
+            renderDashboardWidgets();
+            updateDashboard();
+            
+            target.classList.remove('drag-over');
+        }
+
+        function handleDragEnd(e) {
+            e.target.classList.remove('dragging');
+            document.querySelectorAll('.widget-card').forEach(card => {
+                card.classList.remove('drag-over');
+            });
+        }
+
+        // Toggle widget visibility
+        function toggleWidgetVisibility(widgetId) {
+            const widget = dashboardWidgets.find(w => w.id === widgetId);
+            if (widget) {
+                widget.visible = !widget.visible;
+                saveWidgetPreferences();
+                renderDashboardWidgets();
+                updateDashboard();
+            }
+        }
+
+        // Show widget customizer
+        function showWidgetCustomizer() {
+            const customizer = document.getElementById('widgetCustomizer');
+            const isVisible = customizer.style.display !== 'none';
+            customizer.style.display = isVisible ? 'none' : 'block';
+            
+            if (!isVisible) {
+                renderWidgetList();
+            }
+        }
+
+        // Render widget list in customizer
+        function renderWidgetList() {
+            const container = document.getElementById('widgetList');
+            if (!container) return;
+
+            container.innerHTML = dashboardWidgets.map(widget => `
+                <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: var(--light); border-radius: 15px; margin-bottom: 10px;">
+                    <span style="font-size: 1.5em;">${widget.icon}</span>
+                    <span style="flex: 1; font-weight: 600;">${widget.label}</span>
+                    <div class="widget-toggle ${widget.visible ? 'active' : ''}" onclick="toggleWidgetVisibility('${widget.id}')">
+                        ${widget.visible ? '👁️' : '🙈'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =================== DATE RANGE & COMPARISON ===================
+        
+        // Apply custom date range
+        function applyCustomDateRange() {
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+            
+            if (!start || !end) {
+                showToast('⚠️ Please select both start and end dates', 'warning');
+                return;
+            }
+            
+            if (new Date(start) > new Date(end)) {
+                showToast('❌ Start date must be before end date', 'error');
+                return;
+            }
+            
+            customDateRange = { start, end };
+            updateDashboard();
+            showToast('✅ Custom date range applied', 'success');
+        }
+
+        // Clear custom date range
+        function clearCustomDateRange() {
+            customDateRange = { start: null, end: null };
+            document.getElementById('startDate').value = '';
+            document.getElementById('endDate').value = '';
+            updateDashboard();
+            showToast('✅ Date range cleared', 'success');
+        }
+
+        // Toggle comparison view
+        function toggleComparison() {
+            comparisonEnabled = !comparisonEnabled;
+            const toggle = document.getElementById('comparisonToggle');
+            const view = document.getElementById('comparisonView');
+            
+            toggle.classList.toggle('active');
+            view.style.display = comparisonEnabled ? 'block' : 'none';
+            
+            if (comparisonEnabled) {
+                updateComparisonView();
+            }
+        }
+
+        // Update comparison view
+        function updateComparisonView() {
+            const currentStats = calculatePeriodStats(getFilteredSales());
+            const previousStats = calculatePeriodStats(getPreviousPeriodSales());
+            
+            renderComparisonStats('currentPeriodStats', currentStats);
+            renderComparisonStats('previousPeriodStats', previousStats);
+        }
+
+        // Calculate stats for a period
+        function calculatePeriodStats(salesData) {
+            const stats = {
+                totalSales: 0,
+                totalCapital: 0,
+                totalProfit: 0,
+                totalSalary: 0,
+                itemsSold: 0,
+                avgSaleValue: 0
+            };
+
+            salesData.forEach(sale => {
+                const price = parseFloat(sale.price) || 0;
+                const buyPrice = parseFloat(sale.buyPrice) || 0;
+                const quantity = parseInt(sale.quantity) || 1;
+                const totalPrice = price * quantity;
+                const profit = (price - buyPrice) * quantity;
+
+                stats.totalSales += totalPrice;
+                stats.totalCapital += buyPrice * quantity;
+                stats.totalProfit += profit;
+                stats.totalSalary += (sale.commission || 0) * quantity;
+                if (sale.sold) stats.itemsSold += quantity;
+            });
+
+            stats.avgSaleValue = salesData.length > 0 ? stats.totalSales / salesData.length : 0;
+            
+            return stats;
+        }
+
+        // Get previous period sales
+        function getPreviousPeriodSales() {
+            const filtered = getFilteredSales();
+            if (filtered.length === 0) return [];
+
+            // Calculate the date range of current period
+            const dates = filtered.map(s => new Date(s.date));
+            const minDate = new Date(Math.min(...dates));
+            const maxDate = new Date(Math.max(...dates));
+            const rangeDays = Math.ceil((maxDate - minDate) / (1000 * 60 * 60 * 24));
+
+            // Get previous period (same duration, shifted back)
+            const prevEndDate = new Date(minDate);
+            prevEndDate.setDate(prevEndDate.getDate() - 1);
+            const prevStartDate = new Date(prevEndDate);
+            prevStartDate.setDate(prevStartDate.getDate() - rangeDays);
+
+            return sales.filter(sale => {
+                const saleDate = new Date(sale.date);
+                return saleDate >= prevStartDate && saleDate <= prevEndDate;
+            });
+        }
+
+        // Render comparison stats
+        function renderComparisonStats(containerId, stats) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const isPrevious = containerId.includes('previous');
+            const otherStats = isPrevious ? 
+                calculatePeriodStats(getFilteredSales()) : 
+                calculatePeriodStats(getPreviousPeriodSales());
+
+            const formatStat = (label, value, otherValue) => {
+                const diff = value - otherValue;
+                const percentChange = otherValue !== 0 ? ((diff / otherValue) * 100) : 0;
+                const changeClass = diff > 0 ? 'positive' : diff < 0 ? 'negative' : 'neutral';
+                const changeIcon = diff > 0 ? '📈' : diff < 0 ? '📉' : '➖';
+                
+                return `
+                    <div class="comparison-stat">
+                        <span class="comparison-label">${label}</span>
+                        <div style="display: flex; align-items: center;">
+                            <span class="comparison-value">₱${value.toFixed(2)}</span>
+                            ${!isPrevious && otherValue !== 0 ? `
+                                <span class="comparison-change ${changeClass}">
+                                    ${changeIcon} ${Math.abs(percentChange).toFixed(1)}%
+                                </span>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            };
+
+            container.innerHTML = `
+                ${formatStat('Total Sales', stats.totalSales, otherStats.totalSales)}
+                ${formatStat('Total Capital', stats.totalCapital, otherStats.totalCapital)}
+                ${formatStat('Total Profit', stats.totalProfit, otherStats.totalProfit)}
+                ${formatStat('Total Salary', stats.totalSalary, otherStats.totalSalary)}
+                <div class="comparison-stat">
+                    <span class="comparison-label">Items Sold</span>
+                    <span class="comparison-value">${stats.itemsSold}</span>
+                </div>
+                ${formatStat('Avg Sale Value', stats.avgSaleValue, otherStats.avgSaleValue)}
+            `;
         }
 
         // =================== PAYOUT MANAGEMENT ===================
